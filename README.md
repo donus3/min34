@@ -24,9 +24,18 @@ don't use them in my daily life (as a programmer).
  - 34 diodes 1N4148W
  - 34 keycaps
  - (optional; only for battery support) 2x power switches (MSK 12C02)
+ - (optional; only for battery support) 2x JST PH 2.0 mm 2-pin side-entry sockets (S2B-PH-K-S)
  - (optional; only for wire support) 2x TRRS connectors
  - (optional; only for wire support) 1x TRRS cable
  - 1 USB Cable
+
+## Battery wiring
+Solder the power switch on the same side as the XIAO, then:
+ - solder the JST PH 2.0 mm side-entry socket (J3, S2B-PH-K-S) on the side opposite the XIAO, where the battery sits. J3 has 3 holes: `+` is always the middle one, and the socket's other pin goes in whichever outer hole the silkscreen outline on that side shows
+ - plug in the battery; check with a multimeter that its red wire lands on the `+` pin first, because sellers wire these plugs both ways
+ - short wire from the `BAT` pad → `BAT+` pad on the underside of the XIAO
+
+The battery only charges over USB while the switch is on.
 
 ## Firmware
 Please refer to [min34 zmk config](./firmware)
