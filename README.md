@@ -71,8 +71,6 @@ Please refer to [min34 zmk config](./firmware)
 
 ## Gallery
 
-<img src="https://github.com/donus3/min34/blob/main/images/wire-prototype.jpg?raw=true" width="600px" alt="min34-wire" />
+<img src="https://github.com/donus3/min34/blob/main/images/case.png?raw=true" width="600px" alt="case" />
 
-<img src="https://github.com/donus3/min34/blob/main/images/no-wire-prototype.jpg?raw=true" width="600px" alt="min34-no-wire" />
-
-<img src="https://github.com/donus3/min34/blob/main/images/back.jpg?raw=true" width="600px" alt="min34-back" />
+<img src="https://github.com/donus3/min34/blob/main/images/case-with-trackball.png?raw=true" width="600px" alt="case with trackball" />
