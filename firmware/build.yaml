@@ -13,7 +13,11 @@
 #
 ---
 include:
-  - board: seeeduino_xiao_ble
+  - board: nice_nano//zmk
     shield: min34_left
-  - board: seeeduino_xiao_ble
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+  - board: nice_nano//zmk
     shield: min34_right
+  - board: nice_nano//zmk
+    shield: settings_reset

@@ -1,14 +1,32 @@
-// min34_lef.overlay
+// min34_left.overlay
 
-#include "min34.dtsi" // Notice that the main dtsi files are included in the overlay.
+#include "min34.dtsi"
 
 &kscan0 {
-    col-gpios
-        = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-        , <&xiao_d 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-        , <&xiao_d 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-        , <&xiao_d 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-        , <&xiao_d 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+    input-gpios
+        = <&pro_micro  1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW5  (P0.06)
+        , <&pro_micro  2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW4  (P0.17)
+        , <&pro_micro 21 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW3  (P0.31)
+        , <&pro_micro  3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW2  (P0.20)
+        , <&pro_micro 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW1  (P0.29)
+        , <&pro_micro  4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW10 (P0.22)
+        , <&pro_micro 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW9  (P0.02)
+        , <&pro_micro  5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW8  (P0.24)
+        , <&pro_micro 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW7  (P1.15)
+        , <&pro_micro  6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW6  (P1.00)
+        , <&pro_micro 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW15 (P1.13)
+        , <&pro_micro  7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW14 (P0.11)
+        , <&pro_micro 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW13 (P1.11)
+        , <&pro_micro  8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW12 (P1.04)
+        , <&pro_micro 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW11 (P0.10)
+        , <&pro_micro  9 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW17 (P1.06)
+        , <&pro_micro 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> // SW16 (P0.09)
         ;
+};
+
+&spi0 { status = "disabled"; };
+
+&trackball_listener {
+    status = "okay";
 };
 

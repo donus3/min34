@@ -7,21 +7,43 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/pointing.h>
+#include <input/processors.dtsi>
 
-#define BASE 0
-#define NUM 1
-#define NAV 2
-#define FN 3
+#define BASE  0
+#define NUM   1
+#define NAV   2
+#define FN    3
+#define MOUSE 4
+#define SCRL  5
 
-&lt { quick_tap_ms = <180>; };
+&lt {
+    quick-tap-ms = <180>;
+};
+
+&zip_temp_layer {
+    require-prior-idle-ms = <200>;
+    excluded-positions = <
+        11 12 13
+        21 22 23
+    >;
+};
+
+&trackball_listener {
+    input-processors = <&zip_temp_layer MOUSE 1000>;
+
+    scroller {
+        layers = <SCRL>;
+        input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 8>;
+    };
+};
 
 / {
     behaviors {
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
-            label = "homerow mods";
             #binding-cells = <2>;
-            tapping_term_ms = <180>;
+            tapping-term-ms = <180>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -31,6 +53,7 @@
         compatible = "zmk,keymap";
 
         BASE {
+            display-name = "Base";
             bindings = <
                 &kp Q       &kp W       &kp E      &kp R       &kp T          &kp Y      &kp U      &kp I      &kp O       &kp P
                 &hm LSHFT A &hm LCTRL S &hm LALT D &hm LGUI F  &kp G          &kp H      &hm LGUI J &hm LALT K &hm LCTRL L &hm RSHFT SEMI
@@ -40,29 +63,52 @@
         };
 
         NUM {
+            display-name = "Num";
             bindings = <
                 &kp N1  &kp N2       &kp N3      &kp N4      &kp N5      &kp N6     &kp N7      &kp N8      &kp N9     &kp N0
-                &trans  &trans       &trans      &trans      &trans      &kp MINUS  &kp EQL     &kp LBKT    &kp RBKT   &kp SQT
-                &trans  &trans       &trans      &trans      &trans      &kp BSLH   &kp GRAV    &trans      &trans     &trans
+                &trans  &trans       &trans      &trans      &trans      &kp MINUS  &kp EQUAL   &kp LBKT    &kp RBKT   &kp SQT
+                &trans  &trans       &trans      &trans      &trans      &kp BSLH   &kp GRAVE   &trans      &trans     &trans
                                                  &trans      &trans      &trans     &trans
             >;
         };
 
         NAV {
+            display-name = "Nav";
             bindings = <
                 &trans  &trans       &trans      &trans      &trans     &trans    &kp HOME     &kp END     &trans      &trans
-                &trans  &trans       &trans      &trans      &trans     &kp LEFT  &kp DOWN     &kp UP      &kp RIGHT   &trans
+                &trans  &trans       &trans      &trans      &mo SCRL   &kp LEFT  &kp DOWN     &kp UP      &kp RIGHT   &trans
                 &trans  &trans       &trans      &trans      &trans     &trans    &trans       &trans      &trans      &trans
                                                  &trans      &trans     &trans    &trans
             >;
         };
 
         FN {
+            display-name = "Fn";
             bindings = <
-                &kp F1     &kp F2      &kp F3       &kp F4       &kp F5      &kp F6     &kp F7     &kp F8     &kp F9       &kp F10
-                &kp TAB    &kp C_PREV  &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT  &trans     &trans     &trans     &kp F11      &kp F12
-                &kp K_MUTE &kp C_PP    &trans       &trans       &kp DEL     &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3
-                                                    &trans       &kp ESC     &trans   &trans
+                &kp F1     &kp F2      &kp F3       &kp F4       &kp F5      &kp F6         &kp F7       &kp F8       &kp F9       &kp F10
+                &kp TAB    &kp C_PREV  &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT  &studio_unlock &trans       &trans       &kp F11      &kp F12
+                &kp K_MUTE &kp C_PP    &trans       &trans       &kp DEL     &bt BT_CLR     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3
+                                                    &trans       &kp ESC     &trans         &trans
+            >;
+        };
+
+        MOUSE {
+            display-name = "Mouse";
+            bindings = <
+                &trans  &trans     &trans     &trans     &trans     &trans  &trans  &trans  &trans  &trans
+                &trans  &mkp MCLK  &mkp RCLK  &mkp LCLK  &trans     &trans  &trans  &trans  &trans  &trans
+                &trans  &mkp MB5   &mkp MB4   &mo SCRL   &trans     &trans  &trans  &trans  &trans  &trans
+                                              &trans     &trans     &trans  &trans
+            >;
+        };
+
+        SCRL {
+            display-name = "Scroll";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans     &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans     &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans     &trans  &trans  &trans  &trans  &trans
+                                        &trans  &trans     &trans  &trans
             >;
         };
     };

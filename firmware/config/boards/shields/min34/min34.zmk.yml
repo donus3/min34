@@ -3,9 +3,12 @@ id: min34
 name: min34
 type: shield
 url: https://github.com/donus3/min34
-requires: [seeeduino_xiao_ble]
+requires:
+  - pro_micro
 features:
   - keys
+  - pointer
+  - studio
 siblings:
   - min34_left
   - min34_right

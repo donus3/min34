@@ -1,0 +1,46 @@
+#include <physical_layouts.dtsi>
+
+/ {
+    physical_layout0: physical_layout_0 {
+        compatible = "zmk,physical-layout";
+        display-name = "Default Layout";
+        transform = <&default_transform>;
+        kscan = <&kscan0>;
+        keys  //                     w   h    x    y       r   rx   ry
+            = <&key_physical_attrs 100 100    0   63       0    0    0> // SW5 (L)
+            , <&key_physical_attrs 100 100   99   26       0    0    0> // SW4 (L)
+            , <&key_physical_attrs 100 100  199    0       0    0    0> // SW3 (L)
+            , <&key_physical_attrs 100 100  299   21       0    0    0> // SW2 (L)
+            , <&key_physical_attrs 100 100  399   37       0    0    0> // SW1 (L)
+            , <&key_physical_attrs 100 100  699   37       0    0    0> // SW1 (R)
+            , <&key_physical_attrs 100 100  799   21       0    0    0> // SW2 (R)
+            , <&key_physical_attrs 100 100  899    0       0    0    0> // SW3 (R)
+            , <&key_physical_attrs 100 100  999   26       0    0    0> // SW4 (R)
+            , <&key_physical_attrs 100 100 1098   63       0    0    0> // SW5 (R)
+            , <&key_physical_attrs 100 100    0  162       0    0    0> // SW10 (L)
+            , <&key_physical_attrs 100 100   99  126       0    0    0> // SW9 (L)
+            , <&key_physical_attrs 100 100  199  100       0    0    0> // SW8 (L)
+            , <&key_physical_attrs 100 100  299  121       0    0    0> // SW7 (L)
+            , <&key_physical_attrs 100 100  399  136       0    0    0> // SW6 (L)
+            , <&key_physical_attrs 100 100  699  136       0    0    0> // SW6 (R)
+            , <&key_physical_attrs 100 100  799  121       0    0    0> // SW7 (R)
+            , <&key_physical_attrs 100 100  899  100       0    0    0> // SW8 (R)
+            , <&key_physical_attrs 100 100  999  126       0    0    0> // SW9 (R)
+            , <&key_physical_attrs 100 100 1098  162       0    0    0> // SW10 (R)
+            , <&key_physical_attrs 100 100    0  262       0    0    0> // SW15 (L)
+            , <&key_physical_attrs 100 100   99  226       0    0    0> // SW14 (L)
+            , <&key_physical_attrs 100 100  199  199       0    0    0> // SW13 (L)
+            , <&key_physical_attrs 100 100  299  221       0    0    0> // SW12 (L)
+            , <&key_physical_attrs 100 100  399  237       0    0    0> // SW11 (L)
+            , <&key_physical_attrs 100 100  699  237       0    0    0> // SW11 (R)
+            , <&key_physical_attrs 100 100  799  221       0    0    0> // SW12 (R)
+            , <&key_physical_attrs 100 100  899  199       0    0    0> // SW13 (R)
+            , <&key_physical_attrs 100 100  999  226       0    0    0> // SW14 (R)
+            , <&key_physical_attrs 100 100 1098  262       0    0    0> // SW15 (R)
+            , <&key_physical_attrs 100 100  350  345    1500  400  395> // SW17 (L)
+            , <&key_physical_attrs 100 100  455  386    3000  505  436> // SW16 (L)
+            , <&key_physical_attrs 100 100  643  386 (-3000) 693  436> // SW16 (R)
+            , <&key_physical_attrs 100 100  748  345 (-1500) 798  395> // SW17 (R)
+            ;
+    };
+};
