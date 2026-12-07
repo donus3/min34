@@ -1,6 +1,7 @@
 (fp_lib_table
   (lib (name "SofleKeyboard-footprint")(type "KiCad")(uri "${KIPRJMOD}/assets/SofleKeyboard-footprint.pretty")(options "")(descr ""))
   (lib (name "xiao")(type "KiCad")(uri "${KIPRJMOD}/assets/xiao")(options "")(descr ""))
+  (lib (name "nrf52840-promicro")(type "KiCad")(uri "${KIPRJMOD}/assets/nrf52840-promicro")(options "")(descr ""))
   (lib (name "Kicad-Footprints-main")(type "KiCad")(uri "${KIPRJMOD}/assets/Kicad-Footprints-main")(options "")(descr ""))
   (lib (name "kbd")(type "KiCad")(uri "${KIPRJMOD}/assets/kbd-master/kicad-footprints/kbd.pretty")(options "")(descr ""))
 )
