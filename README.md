@@ -44,7 +44,7 @@ The battery only charges over USB while the switch is on.
  - solder short wires from the `CS` and `MOT` pads to the `NFC1` (`P0.09`) and `NFC2` (`P0.10`) pads on the underside of the XIAO BLE
 
 ## 3D-Printed Case, Plates & Bezels
-STL files and CAD scripts for the screw-free, PLA-friendly v5 enclosure are in [3d-print/v5](./3d-print/v5) (no screws or heat-set inserts required):
+STL files and CAD scripts for the screw-free, PLA-friendly v5 enclosure are in [3d-print/v5](./3d-print/v5) (no screws or heat-set inserts required; see the [3D-print case manual](./3d-print/README.md) for printing, assembly, and trackball instructions):
  - **Cases** (`case-left.stl`, `case-right.stl`): 6.8 mm under-PCB clearance for hotswap sockets and battery, 5× stepped alignment pins (`H1`–`H5`) that support and register the PCB and plate, 4 perimeter latch pockets, and wall openings for USB, the power switch, and trackball wiring
  - **MX plates** (`plate-mx-left.stl`, `plate-mx-right.stl`): 14.0 mm cutouts, 5.0 mm above the PCB with a 1.5 mm clip lip, blind alignment pin pockets, and a 2.5 mm perimeter flange
  - **Choc v1 plates** (`plate-choc-left.stl`, `plate-choc-right.stl`): 13.8 mm cutouts, 2.2 mm above the PCB with a 1.2 mm clip lip, diode clearance pockets, blind alignment pin pockets, and a 2.5 mm perimeter flange

@@ -31,4 +31,34 @@ fp-info-cache
 # Gerber to order plugin folder
 gerber_to_order/
 
+# KiCad lock files
+~*.lck
+*.lck
+
+# FreeCAD backups
+*.FCBak
+*.FCStd[0-9]*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# ZMK / West local build artifacts
+firmware/.west/
+firmware/build/
+firmware/modules/
+firmware/zephyr/
+firmware/zmk/
+firmware/bootloader/
+firmware/tools/
+
+# Local AI / dev tooling
+.agents/
+.rtk/
+CLAUDE.md
+analysis/
+
 .DS_Store
